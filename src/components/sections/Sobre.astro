@@ -1,0 +1,54 @@
+---
+// TODO: substituir o placeholder de vídeo por <video> ou iframe (YouTube/Vimeo) com 1:24.
+// TODO: revisar contagem de posts/seguidores periodicamente — números do brief.
+const yearsInMarket = 20;
+const totalPosts = 800;
+const followers = 894;
+---
+
+<section id="sobre" class="section-animate bg-surface py-16 md:py-20">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <div class="grid gap-10 md:gap-12 lg:grid-cols-2 lg:items-center mb-14">
+      <div class="max-w-xl">
+        <span class="text-xs font-medium uppercase tracking-wider text-brand-lime-dark">Sobre nós</span>
+        <h2 class="text-2xl md:text-3xl font-medium text-brand-navy mt-2">
+          20 anos ajudando você a cuidar do seu carro
+        </h2>
+        <p class="text-brand-navy/70 mt-4 text-base leading-relaxed">
+          A Mundial Peças nasceu em Foz do Iguaçu com a missão de oferecer peças de qualidade aliadas a uma orientação especializada. Aqui você não compra no escuro: nossa equipe te orienta antes, durante e depois.
+        </p>
+      </div>
+
+      <div
+        class="relative aspect-video rounded-xl overflow-hidden bg-brand-navy"
+        aria-label="Placeholder do vídeo de apresentação da Mundial Peças (1:24)"
+      >
+        <div class="absolute inset-0 flex items-center justify-center">
+          <span class="flex h-16 w-16 items-center justify-center rounded-full bg-brand-lime text-brand-lime-dark">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+              <path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z" />
+            </svg>
+          </span>
+        </div>
+        <span class="absolute bottom-3 right-3 text-xs text-white bg-black/40 px-2 py-1 rounded">1:24</span>
+      </div>
+    </div>
+
+    <ul class="grid grid-cols-1 sm:grid-cols-3 gap-6 border-t border-border-soft pt-10">
+      <li class="text-center sm:text-left">
+        <p class="text-3xl md:text-4xl font-medium text-brand-navy">
+          {yearsInMarket}+ <span class="text-base text-brand-navy/60 font-normal">anos</span>
+        </p>
+        <p class="text-sm text-brand-navy/70 mt-1">de mercado em Foz do Iguaçu</p>
+      </li>
+      <li class="text-center sm:text-left">
+        <p class="text-3xl md:text-4xl font-medium text-brand-navy">{totalPosts}+</p>
+        <p class="text-sm text-brand-navy/70 mt-1">posts publicados no Instagram</p>
+      </li>
+      <li class="text-center sm:text-left">
+        <p class="text-3xl md:text-4xl font-medium text-brand-navy">{followers}</p>
+        <p class="text-sm text-brand-navy/70 mt-1">seguidores no Instagram</p>
+      </li>
+    </ul>
+  </div>
+</section>

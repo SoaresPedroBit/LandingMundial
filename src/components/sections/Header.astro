@@ -1,0 +1,46 @@
+---
+// Header sticky com logo, nav (desktop) e CTA WhatsApp que rola até #equipe.
+// Ícones Tabler inline (sem dependência React).
+---
+
+<header class="sticky top-0 z-40 bg-brand-navy text-white">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-4 flex items-center justify-between gap-4">
+    <a href="#inicio" class="flex items-center gap-3" aria-label="Mundial Peças — Início">
+      <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-lime text-brand-lime-dark">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+          <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"></path>
+          <path d="M3.6 9h16.8"></path>
+          <path d="M3.6 15h16.8"></path>
+          <path d="M11.5 3a17 17 0 0 0 0 18"></path>
+          <path d="M12.5 3a17 17 0 0 1 0 18"></path>
+        </svg>
+      </span>
+      <span class="flex flex-col leading-tight">
+        <span class="font-medium text-lg">Mundial Peças</span>
+        <span class="text-xs text-brand-navy-soft">Auto Peças · Foz do Iguaçu</span>
+      </span>
+    </a>
+
+    <div class="flex items-center gap-6 md:gap-8">
+      <nav class="hidden md:flex items-center gap-6 text-sm" aria-label="Navegação principal">
+        <a href="#inicio" class="hover:text-brand-lime transition-colors">Início</a>
+        <a href="#equipe" class="hover:text-brand-lime transition-colors">Equipe</a>
+        <a href="#sobre" class="hover:text-brand-lime transition-colors">Sobre</a>
+      </nav>
+
+      <a
+        href="#equipe"
+        class="inline-flex items-center gap-2 rounded-lg bg-whatsapp px-4 py-2 text-sm font-medium text-white hover:brightness-110 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-lime"
+        aria-label="Entrar em contato com vendedores"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+          <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"></path>
+          <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"></path>
+        </svg>
+        <span>Entrar em contato</span>
+      </a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,92 @@
+---
+import { featuredCategories, storeUrl } from '../../content/categories';
+import { vendorMercadoLivre } from '../../content/team';
+import { buildWhatsappUrl } from '../../lib/whatsapp';
+
+const lojaUrl = storeUrl || '#';
+const wppMlUrl = buildWhatsappUrl({
+  phone: vendorMercadoLivre.whatsapp,
+  message: vendorMercadoLivre.mensagemPadrao,
+});
+---
+
+<section id="loja" class="section-animate bg-white py-16 md:py-20">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <div class="mb-12 max-w-2xl">
+      <span class="text-xs font-medium uppercase tracking-wider text-brand-lime-dark">Loja Mercado Livre</span>
+      <h2 class="text-2xl md:text-3xl font-medium text-brand-navy mt-2">Categorias em destaque</h2>
+      <p class="text-brand-navy/70 mt-3 text-base leading-relaxed">
+        A nossa loja completa está no Mercado Livre. Navegue pelas categorias mais procuradas — para o resto, fala com a gente.
+      </p>
+    </div>
+
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 mb-12">
+      {
+        featuredCategories.map((category) => {
+          const href = category.url || lojaUrl;
+          return (
+            <li class="rounded-xl border border-border-soft bg-white overflow-hidden flex flex-col">
+              <div class="bg-brand-navy h-40 flex items-center justify-center overflow-hidden">
+                <img
+                  src={category.imageUrl}
+                  alt=""
+                  width="400"
+                  height="300"
+                  loading="lazy"
+                  decoding="async"
+                  class="max-h-full max-w-full object-contain p-2"
+                  "border-radius": "10 10 10 10"
+                />
+              </div>
+
+              <div class="p-5 flex flex-col flex-grow">
+                <h3 class="font-medium text-brand-navy">{category.nome}</h3>
+                <p class="text-sm text-brand-navy/60 mt-1 mb-5 flex-grow">A partir de {category.precoAPartirDe}</p>
+                <a
+                  href={href}
+                  target={href === '#' ? undefined : '_blank'}
+                  rel={href === '#' ? undefined : 'noopener'}
+                  aria-label={`Ver produtos de ${category.nome} no Mercado Livre`}
+                  class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-navy px-4 py-2 text-sm font-medium text-white hover:brightness-110 transition mt-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-lime"
+                >
+                  <span>Ver produtos</span>
+                </a>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <div class="flex flex-col sm:flex-row gap-3 justify-center items-stretch sm:items-center">
+      <a
+        href={lojaUrl}
+        target={lojaUrl === '#' ? undefined : '_blank'}
+        rel={lojaUrl === '#' ? undefined : 'noopener'}
+        class="inline-flex items-center justify-center gap-2 rounded-lg border border-brand-navy/30 px-5 py-3 text-sm font-medium text-brand-navy hover:bg-brand-navy hover:text-white transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-lime"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+          <path d="M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+          <path d="M17 17h-11v-14h-2" />
+          <path d="M6 5l14 1l-1 7h-13" />
+        </svg>
+        <span>Ver loja completa no Mercado Livre</span>
+      </a>
+      <a
+        href={wppMlUrl}
+        target="_blank"
+        rel="noopener"
+        class="inline-flex items-center justify-center gap-2 rounded-lg bg-whatsapp px-5 py-3 text-sm font-medium text-white hover:brightness-110 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-lime"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" />
+          <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" />
+        </svg>
+        <span>Falar com vendedor do ML</span>
+      </a>
+    </div>
+  </div>
+</section>

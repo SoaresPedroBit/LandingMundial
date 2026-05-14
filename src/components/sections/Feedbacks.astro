@@ -1,0 +1,98 @@
+---
+import { testimonials, googleReviewsUrl } from '../../content/testimonials';
+
+function initials(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? '')
+    .join('');
+}
+---
+
+<section id="depoimentos" class="section-animate bg-white py-16 md:py-20">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <div class="mb-12 max-w-2xl">
+      <span class="text-xs font-medium uppercase tracking-wider text-brand-lime-dark">
+        Avaliações no Google
+      </span>
+      <h2 class="text-2xl md:text-3xl font-medium text-brand-navy mt-2">
+        O que dizem nossos clientes
+      </h2>
+    </div>
+
+    <ul class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {
+        testimonials.map((t) => (
+          <li class="rounded-xl border border-border-soft bg-surface p-6 flex flex-col transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+            <div class="flex items-center gap-3 mb-4">
+              <div
+                class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-lime text-brand-lime-dark text-sm font-medium shrink-0"
+                aria-hidden="true"
+              >
+                {initials(t.nome)}
+              </div>
+              <div class="flex flex-col leading-tight min-w-0">
+                <span class="font-medium text-brand-navy text-sm truncate">{t.nome}</span>
+                <span class="text-xs text-brand-navy/60 truncate">{t.contexto}</span>
+              </div>
+            </div>
+
+            <div class="flex gap-0.5 mb-3 text-brand-yellow" aria-label={`${t.rating} de 5 estrelas`}>
+              {Array.from({ length: 5 }, (_, i) => (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill={i < t.rating ? 'currentColor' : 'none'}
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z" />
+                </svg>
+              ))}
+            </div>
+
+            <p class="text-sm text-brand-navy/80 leading-relaxed flex-grow">
+              &ldquo;{t.texto}&rdquo;
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-10 flex justify-center">
+      <a
+        href={googleReviewsUrl}
+        target="_blank"
+        rel="noopener"
+        class="inline-flex items-center gap-2 text-sm text-brand-navy/70 hover:text-brand-navy transition-colors"
+      >
+        <span>Ver todas as avaliações no Google</span>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6" />
+          <path d="M11 13l9 -9" />
+          <path d="M15 4h5v5" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

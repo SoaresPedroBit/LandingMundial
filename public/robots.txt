@@ -1,0 +1,5 @@
+# Atualizar o domínio da Sitemap quando o site real for publicado.
+User-agent: *
+Allow: /
+
+Sitemap: https://mundialpecas.example.com/sitemap-index.xml

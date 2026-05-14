@@ -1,0 +1,77 @@
+---
+import { team } from '../../content/team';
+import { buildWhatsappUrl } from '../../lib/whatsapp';
+
+// Iniciais para o avatar placeholder. "(definir)" e nomes vazios viram "?".
+function initials(name: string): string {
+  if (!name || name.startsWith('(')) return '?';
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? '')
+    .join('');
+}
+---
+
+<section id="equipe" class="section-animate bg-surface py-16 md:py-20">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <div class="mb-12 max-w-2xl">
+      <span class="text-xs font-medium uppercase tracking-wider text-brand-lime-dark">Equipe</span>
+      <h2 class="text-2xl md:text-3xl font-medium text-brand-navy mt-2">
+        Fale direto com nossos vendedores
+      </h2>
+      <p class="text-brand-navy/70 mt-3 text-base leading-relaxed">
+        Cinco vendedores de balcão para te orientar — escolha pela especialidade e chame no WhatsApp.
+      </p>
+    </div>
+
+    <ul class="grid gap-6 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
+      {
+        team.map((vendor) => {
+          const url = buildWhatsappUrl({
+            phone: vendor.whatsapp,
+            message: vendor.mensagemPadrao,
+          });
+          return (
+            <li class="rounded-xl border border-border-soft bg-white p-5 flex flex-col">
+              <div
+                class="flex h-16 w-16 items-center justify-center rounded-full bg-brand-lime text-brand-lime-dark text-lg font-medium mb-4"
+                aria-hidden="true"
+              >
+                {initials(vendor.nome)}
+              </div>
+              <h3 class="font-medium text-brand-navy">{vendor.nome}</h3>
+              <p class="text-sm text-brand-navy/60 mt-1 mb-5 flex-grow">{vendor.especialidade}</p>
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener"
+                aria-label={`Falar com ${vendor.nome} no WhatsApp`}
+                class="inline-flex items-center justify-center gap-2 rounded-lg bg-whatsapp px-4 py-2 text-sm font-medium text-white hover:brightness-110 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-lime"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                  <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" />
+                  <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" />
+                </svg>
+                <span>WhatsApp</span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
