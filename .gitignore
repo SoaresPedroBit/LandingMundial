@@ -26,5 +26,8 @@ yarn-error.log*
 # Material de trabalho (screenshots de reviews, etc — não vai pro repo)
 avaliaçoes/
 
+# Manual do projeto — uso local apenas
+CLAUDE.md
+
 # OS
 Thumbs.db
